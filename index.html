@@ -107,6 +107,7 @@ footer{margin-top:96px;padding:30px 0;border-top:1px solid var(--line);color:var
 
 .bgfix{position:fixed;inset:0;width:100%;height:100%;z-index:-1;opacity:.09;pointer-events:none}[data-theme=dark] .bgfix{opacity:.15}
 .hero{border-bottom:0}.hero .wrap{width:100%}
+.fs{margin:0;font-size:15px;color:var(--acc2)}.fs a{color:var(--acc)}
 </style>
 </head>
 <body>
@@ -128,7 +129,7 @@ footer{margin-top:96px;padding:30px 0;border-top:1px solid var(--line);color:var
 <div class="btns">
 <a class="btn p" href="#projects">See my projects</a>
 <a class="btn" href="Dhileepkumar_K.pdf" download>Resume</a>
-<a class="btn" href="https://www.linkedin.com/in/Dhileepkumark626">LinkedIn</a>
+<a class="btn" href="https://www.linkedin.com/in/dhileepkumark">LinkedIn</a>
 <a class="btn" href="mailto:dhileepkumarkrishnan@gmail.com">Email</a>
 </div></div></div>
 
@@ -164,11 +165,11 @@ footer{margin-top:96px;padding:30px 0;border-top:1px solid var(--line);color:var
 <form id="cf"><label>Name<input name="n" required autocomplete="name"></label>
 <label>Email<input name="e" type="email" required autocomplete="email"></label>
 <label>Message<textarea name="m" rows="4" required></textarea></label>
-<button class="btn p" type="submit">Send message</button></form>
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true"><button class="btn p" type="submit">Send message</button><p id="cs" class="fs" role="status" aria-live="polite"></p></form>
 </div></section>
 </div>
 </main>
-<footer><div class="wrap">Dhileepkumar K. Built with plain HTML, CSS and JavaScript.</div></footer>
+<footer><div class="wrap">Dhileepkumar K.</div></footer>
 
 <script>
 /* ---- EDIT YOUR CONTENT HERE ---- */
@@ -198,7 +199,12 @@ $('#exp').innerHTML=D.exp.map(e=>`<div class="row"><div><h3>${e.t}</h3><span cla
 $('#projlist').innerHTML='<div class="lead">'+D.lead.map(prow).join('')+'</div>'+D.more.map(prow).join('');
 $('#skilllist').innerHTML=Object.entries(D.skills).map(([k,v])=>`<div><h3>${k}</h3>${tg(v)}</div>`).join('');
 $('#tl').innerHTML=D.edu.map(p=>`<li><b>${p[0]}</b><span>${p[1]}</span></li>`).join('');
-$('#cf').addEventListener('submit',e=>{e.preventDefault();const f=e.target;location.href='mailto:dhileepkumarkrishnan@gmail.com?subject='+encodeURIComponent('Portfolio message from '+f.n.value)+'&body='+encodeURIComponent(f.m.value+'\n\n'+f.e.value)});
+$('#cf').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,b=f.querySelector('button'),o=$('#cs');if(f._honey.value)return;
+b.disabled=true;b.textContent='Sending...';o.textContent='';
+try{const r=await fetch('https://formsubmit.co/ajax/dhileepkumarkrishnan@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:f.n.value,email:f.e.value,message:f.m.value,_subject:'Portfolio message from '+f.n.value,_replyto:f.e.value,_template:'table',_captcha:'false'})});
+const j=await r.json();if(r.ok&&String(j.success)==='true'){o.textContent='Thanks, your message was sent.';f.reset()}else throw 0}
+catch(x){o.innerHTML='Could not send right now. Please email me at <a href="mailto:dhileepkumarkrishnan@gmail.com">dhileepkumarkrishnan@gmail.com</a>.'}
+b.disabled=false;b.textContent='Send message'});
 
 const root=document.documentElement,btn=$('#theme'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function setTheme(t){root.dataset.theme=t;btn.textContent=t==='dark'?'Light mode':'Dark mode';btn.setAttribute('aria-pressed',t==='dark');try{localStorage.setItem('t',t)}catch(e){}}
